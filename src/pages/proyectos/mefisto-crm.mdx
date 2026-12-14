@@ -1,0 +1,172 @@
+---
+layout: ../../layouts/ProjectLayout.astro
+number: "01"
+title: "Mefisto CRM — Gestión Comercial y Capacidad para Pymes"
+description: "Plataforma CRM B2B orientada a pymes argentinas con embudo de ventas interactivo, cotización del Dólar Oficial BNA en vivo, analítica comercial, control de capacidad por vendedor y exportación de datos."
+stack: ["React 19", "TypeScript", "Vite", "Tailwind CSS", "Zustand", "Dexie (IndexedDB)", "Zod", "Vercel Functions"]
+meta:
+  - label: "Tipo"
+    value: "CRM B2B & Analítica Comercial"
+  - label: "Persistencia"
+    value: "IndexedDB (Dexie) + CSV / JSON"
+  - label: "Integración"
+    value: "API Dólar Oficial BNA en vivo"
+  - label: "Calidad"
+    value: "TypeScript · Vitest · Playwright · WCAG AA"
+externalLink:
+  label: "Probar Demo en Vivo"
+  href: "https://mefisto-crm.vercel.app/ventas"
+next:
+  title: "Simulación y Optimización de Políticas de Inventarios en Python"
+  href: "/proyectos/simulacion-inventarios"
+---
+
+import Figure from '../../components/Figure.astro';
+import ImageGrid from '../../components/ImageGrid.astro';
+import Callout from '../../components/Callout.astro';
+
+import imgKanban from '../../assets/images/mefisto-crm/01-embudo-kanban.png';
+import imgHoy from '../../assets/images/mefisto-crm/02-dashboard-hoy.png';
+import imgGraficos from '../../assets/images/mefisto-crm/03-embudo-graficos.png';
+import imgFicha from '../../assets/images/mefisto-crm/04-ficha-negocio.png';
+import imgCatalogo from '../../assets/images/mefisto-crm/05-catalogo-bimonetario.png';
+import imgEquipo from '../../assets/images/mefisto-crm/06-capacidad-equipo.png';
+import imgCuentas from '../../assets/images/mefisto-crm/07-cuentas-contactos.png';
+import imgGuias from '../../assets/images/mefisto-crm/08-guias-venta.png';
+
+## 1. De qué trata el proyecto y qué problema resuelve
+
+Muchos CRMs pensados para grandes corporaciones resultan lentos y difíciles de adoptar en pymes latinoamericanas: están llenos de configuraciones complejas, no contemplan la operatoria bimonetaria en pesos y dólares ni integran canales de contacto reales como WhatsApp.
+
+**Mefisto CRM** es una plataforma comercial y de gestión de capacidad diseñada específicamente para equipos de ventas, dueños y gerentes de **pymes argentinas**. Centraliza el seguimiento diario del embudo B2B en español rioplatense claro, con conversión automática al **Dólar Oficial del Banco Nación (BNA)** en vivo, alertas automáticas de negocios frenados y visibilidad real sobre la carga de trabajo de cada vendedor.
+
+<Callout>
+  <p class="callout-title">Enfoque operativo y analítico</p>
+  <p>
+    <span class="insight-label">Visibilidad de negocio</span>
+    Cada oportunidad abierta impacta en tiempo real sobre el volumen del embudo, la <strong>venta estimada ponderada</strong> por probabilidad de etapa, el termómetro de objetivo mensual y la cobertura del equipo frente a la meta.
+  </p>
+  <p>
+    <span class="insight-label">Operación local-first</span>
+    La demo funciona de forma inmediata sin registro, con cambio de empresa y de rol (<em>Gerencia</em> vs. <em>Ventas</em>), persistencia local en IndexedDB, búsqueda rápida global (<code>Ctrl + K</code>), tema claro/oscuro e importación/exportación en Excel/CSV y respaldo JSON.
+  </p>
+</Callout>
+
+## 2. Embudo de ventas y analítica comercial
+
+La vista principal (`/ventas`) permite trabajar el pipeline en modo **Tablero Kanban** (6 etapas con drag & drop accesible), **Lista** tabular o desplegando el panel de **Gráficos**. Cada tarjeta expone prioridad, monto, probabilidad de cierre, próximo paso y alertas visuales de demora cuando un negocio supera el SLA de la etapa.
+
+<Figure
+  src={imgKanban}
+  alt="Tablero Kanban del embudo de ventas en Mefisto CRM"
+  caption="Vista principal /ventas: embudo Kanban de 6 etapas, cotización del Dólar BNA en vivo, total en embudo, venta estimada ponderada y filtros por vendedor y prioridad."
+/>
+
+<ImageGrid>
+  <Figure
+    src={imgGraficos}
+    alt="Panel de gráficos de embudo comercial y motivos de pérdida"
+    caption="Analítica integrada en /ventas: distribución por etapa con alertas de demora, tasa de cierre y motivos de pérdida."
+    compact
+  />
+  <Figure
+    src={imgFicha}
+    alt="Ficha de detalle de negocio con historial de contactos y acceso a WhatsApp"
+    caption="Ficha de negocio: métricas de oportunidad, salud de la cuenta, contacto directo por WhatsApp, cambio de etapa e historial."
+    compact
+  />
+</ImageGrid>
+
+## 3. Tablero diario y capacidad del equipo
+
+Para evitar que el CRM sea solo una planilla pasiva, el sistema separa el trabajo diario operativo en **Hoy** (`/hoy`) de la supervisión gerencial en **Equipo** (`/equipo`):
+
+- **Hoy (`/hoy`):** resume las prioridades del día con KPIs de objetivo mensual, termómetro semicircular de cierre real vs. proyección ponderada, tareas urgentes/vencidas y listado de negocios frenados con disparo directo a WhatsApp.
+- **Equipo (`/equipo`):** mide la cobertura del embudo frente al objetivo (`x` veces la meta), la carga de trabajo de cada ejecutivo respecto a su tope recomendado (*Con espacio*, *Al límite* o *Sobrecargado*), el cumplimiento individual y la tasa de conversión.
+
+<Figure
+  src={imgHoy}
+  alt="Tablero diario Hoy con termómetro de objetivo mensual y negocios frenados"
+  caption="Vista /hoy: resumen ejecutivo con termómetro de objetivo mensual, proyección ponderada, embudo por etapa y prioridades operativas del día."
+/>
+
+<Figure
+  src={imgEquipo}
+  alt="Panel de capacidad del equipo y objetivos mensuales por vendedor"
+  caption="Vista /equipo: seguimiento de cobertura del embudo, carga de trabajo frente al tope por vendedor, metas mensuales y alertas de negocios frenados."
+/>
+
+## 4. Módulos operativos para pymes argentinas
+
+El ecosistema se completa con herramientas pensadas para el ciclo comercial real en Argentina:
+
+- **Catálogo bimonetario (`/catalogo`):** lista de productos y servicios en USD y ARS con alícuotas de IVA (`21 %`, `10,5 %`, `0 %`) y conversión automática en vivo según la cotización del Dólar Oficial BNA, además de selector para visualizar toda la lista en USD o en pesos.
+- **Cuentas y contactos (`/cuentas`):** directorio master-detail con validación de CUIT, puntaje de salud de la relación, roles de decisión (*Influye en la compra*, *Impulsor interno*), historial, notas con autoguardado y contacto directo por WhatsApp o correo.
+- **Actividades y guías de venta (`/tareas` y `/guias`):** agenda de tareas con carga rápida en lenguaje natural, registro multicanal de contactos, guías prácticas de manejo de objeciones y constructor de mensajes con variables en vivo.
+
+<Figure
+  src={imgCatalogo}
+  alt="Catálogo bimonetario USD/ARS sincronizado con el Dólar Oficial BNA"
+  caption="Vista /catalogo: gestión de ítems en dólares y pesos con alícuotas de IVA y conversión en vivo contra el Dólar Oficial BNA."
+/>
+
+<ImageGrid>
+  <Figure
+    src={imgCuentas}
+    alt="Directorio de cuentas y contactos con salud de la relación y CUIT"
+    caption="Vista /cuentas: ficha de cliente 360 con CUIT, facturación estimada, salud de la relación y mapa de contactos."
+    compact
+  />
+  <Figure
+    src={imgGuias}
+    alt="Guías de objeciones y constructor de mensajes con vista previa en vivo"
+    caption="Vista /guias: respuestas paso a paso ante objeciones comerciales y plantillas editables listas para enviar."
+    compact
+  />
+</ImageGrid>
+
+## 5. Arquitectura y stack técnico
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Capa</th>
+        <th>Tecnología</th>
+        <th>Implementación</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Frontend</strong></td>
+        <td>React 19 · TypeScript 5.7 · Vite 6</td>
+        <td>SPA tipada con rutas compartibles (<code>react-router-dom</code>) y cambio de empresa/rol.</td>
+      </tr>
+      <tr>
+        <td><strong>Estilos y UI</strong></td>
+        <td>Tailwind CSS 4 · Radix UI · cmdk</td>
+        <td>Sistema de diseño editorial de alto contraste (tema claro/oscuro, WCAG AA) y paleta global <code>Ctrl + K</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Interacción</strong></td>
+        <td>@dnd-kit · React Hook Form · Sonner</td>
+        <td>Drag &amp; drop accesible en el Kanban, carga rápida de negocios y notificaciones con deshacer.</td>
+      </tr>
+      <tr>
+        <td><strong>Estado y datos</strong></td>
+        <td>Zustand · Dexie (IndexedDB) · Zod</td>
+        <td>Capa de repositorio local-first con validación de esquemas en tiempo de ejecución y migraciones.</td>
+      </tr>
+      <tr>
+        <td><strong>Integración BNA</strong></td>
+        <td>Vercel Serverless Function (<code>api/dolar-bna.ts</code>)</td>
+        <td>Obtención en vivo del Dólar Oficial BNA con cadena de respaldo (<code>bna.com.ar</code> → DolarApi → Bluelytics) y caché HTTP.</td>
+      </tr>
+      <tr>
+        <td><strong>Intercambio y QA</strong></td>
+        <td>PapaParse · Vitest · Playwright · Axe</td>
+        <td>Importación/exportación Excel/CSV, respaldo JSON y verificación automatizada unitaria, E2E y de accesibilidad.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

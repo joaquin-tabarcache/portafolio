@@ -12,6 +12,8 @@ import skillTs from '../assets/images/home/skill-ts.png';
 import skillTool from '../assets/images/home/skill-4.png';
 import skillNextjs from '../assets/images/home/skill-nextjs.png';
 
+import previewMefistoKanban from '../assets/images/mefisto-crm/01-embudo-kanban.png';
+import previewMefistoHoy from '../assets/images/mefisto-crm/02-dashboard-hoy.png';
 import previewSimCostos from '../assets/images/simulacion-inventarios/02-composicion-costos.png';
 import previewSimHeatmap from '../assets/images/simulacion-inventarios/03-heatmap-optimizacion.png';
 import previewFinancieros from '../assets/images/home/preview-estados-financieros.png';
@@ -50,6 +52,21 @@ type Project = {
 const projects: Project[] = [
   {
     number: '01',
+    href: '/proyectos/mefisto-crm',
+    title: 'Mefisto CRM — Plataforma Comercial y Gestión de Capacidad para Pymes',
+    stack: ['React 19', 'TypeScript', 'Tailwind CSS', 'Zustand', 'IndexedDB', 'Vercel Functions'],
+    summary:
+      'CRM B2B diseñado para pymes argentinas con embudo de ventas Kanban en 6 etapas, cotización del <strong>Dólar Oficial BNA en vivo</strong>, tablero diario con termómetro de objetivo mensual, catálogo bimonetario (USD/ARS con IVA), control de capacidad por vendedor, guías de objeciones e importación/exportación en Excel/CSV.',
+    finding:
+      'Unifica operación comercial y analítica en tiempo real: calcula automáticamente la <strong>venta estimada ponderada</strong>, la cobertura del embudo frente a la meta y detecta negocios frenados con disparo directo a WhatsApp.',
+    demo: 'https://mefisto-crm.vercel.app/ventas',
+    images: [
+      { src: previewMefistoKanban, alt: 'Mefisto CRM — Embudo de ventas Kanban y cotización BNA en vivo' },
+      { src: previewMefistoHoy, alt: 'Mefisto CRM — Tablero ejecutivo diario con termómetro de objetivo mensual' },
+    ],
+  },
+  {
+    number: '02',
     href: '/proyectos/simulacion-inventarios',
     title: 'Simulación y Optimización de Políticas de Inventarios en Python',
     stack: ['Python', 'NumPy', 'SciPy', 'Pandas', 'Matplotlib', 'pytest'],
@@ -64,7 +81,7 @@ const projects: Project[] = [
     ],
   },
   {
-    number: '02',
+    number: '03',
     href: '/proyectos/analisis-estados-financieros',
     title: 'Análisis de Estados Financieros',
     stack: ['Power BI', 'DAX', 'Modelado de Datos', 'Finanzas'],
@@ -75,7 +92,7 @@ const projects: Project[] = [
     images: [{ src: previewFinancieros, alt: 'Dashboard de Power BI — Análisis de Estados Financieros' }],
   },
   {
-    number: '03',
+    number: '04',
     href: '/proyectos/erp-novamarket',
     title: 'Panel de control y reportes de un ERP (NovaMarket) con KPIs, gráficos interactivos y alertas de stock crítico',
     stack: ['Next.js', 'TypeScript', 'Prisma', 'MySQL', 'Shadcn', 'Tailwind'],
@@ -88,7 +105,7 @@ const projects: Project[] = [
     ],
   },
   {
-    number: '04',
+    number: '05',
     href: '/proyectos/caso-amazon-india',
     title: 'Análisis de Mercado y Comportamiento del Consumidor en Amazon India',
     stack: ['Excel', 'Power Query', 'Business Intelligence'],
@@ -103,7 +120,7 @@ const projects: Project[] = [
     ],
   },
   {
-    number: '05',
+    number: '06',
     href: '/proyectos/despidos-tech-sql',
     title: 'Limpieza y Análisis Exploratorio de Datos de Despidos',
     stack: ['MySQL', 'Data Wrangling', 'Window Functions & CTEs'],
@@ -228,7 +245,7 @@ const projects: Project[] = [
         <h2 class="mt-3 text-3xl sm:text-[2.4rem]">Proyectos Destacados</h2>
       </div>
       <p class="max-w-sm text-sm text-ink-muted">
-        Cinco proyectos de punta a punta: modelado, simulación, limpieza, análisis y visualización.
+        Seis proyectos de punta a punta: producto comercial, simulación, modelado, limpieza y visualización.
       </p>
     </div>
 
